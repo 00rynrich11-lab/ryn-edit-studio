@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ryn Edit Studio — Motion Ads, 3D Explainers &amp; High-Retention Clips</title>
+  <title>Ryn Edit Studio — Motion UI Ads &amp; High-Retention Clips</title>
   <style>
     :root {
       --bg: #080b12;
@@ -115,14 +115,13 @@
       </div>
       <h1>Ryn Edit Studio</h1>
       <p class="sub">
-        High-retention vertical Reels, Shorts, Remotion UI motion-graphics commercials, Three.js 3D explainers &amp; viral Twitch highlights. Built for hook rate, tight pacing, crisp captions, and -14 LUFS sound design.
+        High-retention vertical Reels, Shorts, Remotion UI motion-graphics commercials &amp; viral Twitch highlights. Built for hook rate, tight pacing, crisp captions, and -14 LUFS sound design.
       </p>
     </header>
 
     <div class="filters" role="tablist" aria-label="Filter portfolio samples">
-      <button class="tab active" data-filter="all">All Samples (4)</button>
+      <button class="tab active" data-filter="all">All Samples (3)</button>
       <button class="tab" data-filter="commercial">Commercial &amp; UI Ads</button>
-      <button class="tab" data-filter="3d">3D Explainers</button>
       <button class="tab" data-filter="gaming">Twitch &amp; Gaming Clips</button>
     </div>
 
@@ -163,24 +162,6 @@
         </div>
       </article>
 
-      <article class="card" id="3d" data-cat="3d">
-        <div class="video-box">
-          <video controls playsinline preload="metadata" poster="posters/03.jpg" src="videos/03-3d-explainer-short.mp4"></video>
-        </div>
-        <div class="card-body">
-          <span class="tag">3D Storytelling Explainer</span>
-          <h2 class="card-title">Why Soldiers Don't March On Bridges</h2>
-          <p class="card-desc">
-            46s retention-driven Three.js 3D explainer featuring dynamic word-by-word captions, physics data callouts, visual hooks, and layered SFX cues.
-          </p>
-          <div class="specs">
-            <span class="spec">WebGL 3D + AO</span>
-            <span class="spec">SFX + Captions</span>
-            <span class="spec">46s Story</span>
-          </div>
-        </div>
-      </article>
-
       <article class="card" id="gaming" data-cat="gaming">
         <div class="video-box">
           <video controls playsinline preload="metadata" poster="posters/04.jpg" src="videos/04-twitch-gaming-clip.mp4"></video>
@@ -207,7 +188,6 @@
       </div>
       <div class="direct-links">
         <a class="chip-link" href="#commercial">UI &amp; SaaS Ads</a>
-        <a class="chip-link" href="#3d">3D Explainer</a>
         <a class="chip-link" href="#gaming">Twitch Clip</a>
       </div>
     </footer>
@@ -237,7 +217,7 @@
     function syncFromHash() {
       const raw = (location.hash || '').replace('#', '').toLowerCase();
       const h = raw === 'saas' ? 'commercial' : raw;
-      if (['commercial', '3d', 'gaming'].includes(h)) {
+      if (['commercial', 'gaming'].includes(h)) {
         applyFilter(h);
       } else {
         applyFilter('all');
