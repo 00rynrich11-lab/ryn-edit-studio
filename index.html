@@ -120,7 +120,7 @@
     </header>
 
     <div class="filters" role="tablist" aria-label="Filter portfolio samples">
-      <button class="tab active" data-filter="all">All Samples (3)</button>
+      <button class="tab active" data-filter="all">All Samples (4)</button>
       <button class="tab" data-filter="commercial">Commercial &amp; UI Ads</button>
       <button class="tab" data-filter="3d">3D Explainers</button>
       <button class="tab" data-filter="gaming">Twitch &amp; Gaming Clips</button>
@@ -141,6 +141,24 @@
             <span class="spec">1080×1920</span>
             <span class="spec">Remotion + UI FX</span>
             <span class="spec">-14 LUFS Mix</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="saas" data-cat="commercial">
+        <div class="video-box">
+          <video controls playsinline preload="metadata" poster="posters/02.jpg" src="videos/02-saas-fintech-motion-ad.mp4"></video>
+        </div>
+        <div class="card-body">
+          <span class="tag">SaaS &amp; Fintech Launch Ad</span>
+          <h2 class="card-title">PulseTrade AI Product Commercial</h2>
+          <p class="card-desc">
+            3D perspective glass terminal, live animated SVG candlestick curve, cursor click ripple, Bento metric counters, and frame-synced electronic SFX mix.
+          </p>
+          <div class="specs">
+            <span class="spec">1080×1920</span>
+            <span class="spec">3D Glass UI</span>
+            <span class="spec">SaaS Promo</span>
           </div>
         </div>
       </article>
@@ -188,7 +206,7 @@
         <div class="cta-sub">Reply via Reddit DM with your brief or raw footage link — paid test edits welcome.</div>
       </div>
       <div class="direct-links">
-        <a class="chip-link" href="#commercial">UI Ad Demo</a>
+        <a class="chip-link" href="#commercial">UI &amp; SaaS Ads</a>
         <a class="chip-link" href="#3d">3D Explainer</a>
         <a class="chip-link" href="#gaming">Twitch Clip</a>
       </div>
@@ -217,7 +235,8 @@
     });
 
     function syncFromHash() {
-      const h = (location.hash || '').replace('#', '').toLowerCase();
+      const raw = (location.hash || '').replace('#', '').toLowerCase();
+      const h = raw === 'saas' ? 'commercial' : raw;
       if (['commercial', '3d', 'gaming'].includes(h)) {
         applyFilter(h);
       } else {
