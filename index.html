@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ryn Edit Studio — High-Retention Shorts, Reels &amp; Motion Ads</title>
+  <style>
+    :root {
+      --bg: #080b12;
+      --surface: #111623;
+      --surface-2: #171e30;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top center, #111d38 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 18px 64px; }
+    header {
+      display: flex; flex-direction: column; gap: 14px;
+      padding-bottom: 24px; border-bottom: 1px solid var(--border);
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(56, 189, 248, 0.12); color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 600;
+    }
+    .pill.green {
+      background: rgba(34, 197, 94, 0.12); color: #4ade80;
+      border-color: rgba(34, 197, 94, 0.3);
+    }
+    h1 { font-size: clamp(26px, 4.5vw, 40px); font-weight: 800; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); max-width: 700px; font-size: 15px; }
+    .filters {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 24px;
+    }
+    .tab {
+      background: var(--surface); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tab:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
+    .tab.active {
+      background: var(--accent); color: #061224; border-color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.45); }
+    .card.hidden { display: none; }
+    .video-box {
+      position: relative; width: 100%; aspect-ratio: 9 / 16;
+      background: #04060b; overflow: hidden;
+    }
+    .video-box video {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .card-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .tag {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--accent); font-weight: 700;
+    }
+    .card-title { font-size: 17px; font-weight: 700; }
+    .card-desc { font-size: 13px; color: var(--muted); flex: 1; }
+    .specs {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
+    }
+    .spec {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 6px; padding: 3px 8px; font-size: 11px; color: #cbd5e1;
+    }
+    footer {
+      margin-top: 40px; padding: 20px; border-radius: 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+    }
+    .cta-title { font-size: 16px; font-weight: 700; }
+    .cta-sub { font-size: 13px; color: var(--muted); }
+    .direct-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-link {
+      font-size: 12px; color: var(--accent); text-decoration: none;
+      background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 6px 10px; border-radius: 8px;
+    }
+    .chip-link:hover { background: rgba(56, 189, 248, 0.18); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge-row">
+        <span class="pill green">Available • 24–48h Turnaround</span>
+        <span class="pill">Paid Test Clips Welcome</span>
+      </div>
+      <h1>Ryn Edit Studio</h1>
+      <p class="sub">
+        High-retention vertical Reels, Shorts, Hinglish educational clips, Twitch highlights &amp; UI motion-graphics ads. Built for hook rate, tight pacing, crisp captions, and -14 LUFS sound design.
+      </p>
+    </header>
+
+    <div class="filters" role="tablist" aria-label="Filter portfolio samples">
+      <button class="tab active" data-filter="all">All Samples (4)</button>
+      <button class="tab" data-filter="commercial">Commercial &amp; UI Ads</button>
+      <button class="tab" data-filter="educational">Hinglish Educational</button>
+      <button class="tab" data-filter="3d">3D Explainers</button>
+      <button class="tab" data-filter="gaming">Twitch &amp; Gaming Clips</button>
+    </div>
+
+    <main class="grid" id="grid">
+      <article class="card" id="commercial" data-cat="commercial">
+        <div class="video-box">
+          <video controls playsinline preload="metadata" poster="posters/01.jpg" src="videos/01-commercial-ui-ad.mp4"></video>
+        </div>
+        <div class="card-body">
+          <span class="tag">Commercial &amp; UI Motion Ad</span>
+          <h2 class="card-title">WhatsApp "Search by Date" Spec Ad</h2>
+          <p class="card-desc">
+            Programmatic Remotion frosted-glass UI overlays, animated iOS keyboard &amp; date picker synced over warm 35mm lifestyle scenes and acoustic studio mix.
+          </p>
+          <div class="specs">
+            <span class="spec">1080×1920</span>
+            <span class="spec">Remotion + UI FX</span>
+            <span class="spec">-14 LUFS Mix</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="educational" data-cat="educational">
+        <div class="video-box">
+          <video controls playsinline preload="metadata" poster="posters/02.jpg" src="videos/02-edu-hinglish-minimal.mp4"></video>
+        </div>
+        <div class="card-body">
+          <span class="tag">Hinglish Educational (Minimal)</span>
+          <h2 class="card-title">Blue &amp; White Educational Reel Concept</h2>
+          <p class="card-desc">
+            Clean minimal educational aesthetic (zero meme clutter): tight pacing, Hinglish word-highlighted captions, animated data card, and clean voice leveling.
+          </p>
+          <div class="specs">
+            <span class="spec">1080×1920 @ 60fps</span>
+            <span class="spec">Hinglish Captions</span>
+            <span class="spec">Clean Minimal</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="3d" data-cat="3d educational">
+        <div class="video-box">
+          <video controls playsinline preload="metadata" poster="posters/03.jpg" src="videos/03-3d-explainer-short.mp4"></video>
+        </div>
+        <div class="card-body">
+          <span class="tag">3D Storytelling Explainer</span>
+          <h2 class="card-title">Why Soldiers Don't March On Bridges</h2>
+          <p class="card-desc">
+            46s retention-driven 3D explainer featuring dynamic word-by-word captions, physics data callouts, visual hooks, and layered SFX cues.
+          </p>
+          <div class="specs">
+            <span class="spec">1080×1920</span>
+            <span class="spec">3D + SFX Cues</span>
+            <span class="spec">46s Story</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="gaming" data-cat="gaming">
+        <div class="video-box">
+          <video controls playsinline preload="metadata" poster="posters/04.jpg" src="videos/04-twitch-gaming-clip.mp4"></video>
+        </div>
+        <div class="card-body">
+          <span class="tag">Twitch / Streamer Clip</span>
+          <h2 class="card-title">Foltyn-Style Split-Screen Highlight</h2>
+          <p class="card-desc">
+            33%/67% facecam + gameplay layout, animated 0–1.5s pop-in HookBanner, seam title, punchy boom/whoosh SFX, and crisp contrast grading.
+          </p>
+          <div class="specs">
+            <span class="spec">1080×1920</span>
+            <span class="spec">Facecam Split</span>
+            <span class="spec">Hook + SFX</span>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div>
+        <div class="cta-title">Ready to start immediately (24–48h delivery)</div>
+        <div class="cta-sub">Reply on Reddit DM with your brief or raw clip timestamp — happy to run a paid test edit first.</div>
+      </div>
+      <div class="direct-links">
+        <a class="chip-link" href="#commercial">UI Ad Demo</a>
+        <a class="chip-link" href="#educational">Educational Demo</a>
+        <a class="chip-link" href="#3d">3D Explainer</a>
+        <a class="chip-link" href="#gaming">Twitch Clip</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const cards = document.querySelectorAll('.card');
+
+    function applyFilter(cat) {
+      tabs.forEach(t => t.classList.toggle('active', t.dataset.filter === cat));
+      cards.forEach(c => {
+        const cats = (c.dataset.cat || '').split(' ');
+        const show = cat === 'all' || cats.includes(cat);
+        c.classList.toggle('hidden', !show);
+      });
+    }
+
+    tabs.forEach(t => {
+      t.addEventListener('click', () => {
+        const f = t.dataset.filter;
+        history.replaceState(null, '', f === 'all' ? '#all' : '#' + f);
+        applyFilter(f);
+      });
+    });
+
+    function syncFromHash() {
+      const h = (location.hash || '').replace('#', '').toLowerCase();
+      if (['commercial', 'educational', '3d', 'gaming'].includes(h)) {
+        applyFilter(h);
+      } else {
+        applyFilter('all');
+      }
+    }
+    window.addEventListener('hashchange', syncFromHash);
+    syncFromHash();
+  </script>
+</body>
+</html>
